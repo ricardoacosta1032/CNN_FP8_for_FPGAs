@@ -31,3 +31,25 @@ fp32_data_pkg.vhd: FP32 weights, 100 test images, expected digits, labels
 
 # Part 8: Comparison
 Accuracy, Correct # of images, and weight bytes
+
+# FPGA design
+# Hardware
+Nexys A7 FPGA Board
+| LUTs | Registers | Muxes | BRAM | DSPs | IOB |
+| ------ | ------- | ------ | --- | --- | --- |
+| 63,400 | 126,800 | 31,700 | 135 | 240 | 210 |
+
+# Results
+# FP8
+For 100 Images:
+Synthesis, Implementation, and Bitstream Generation: About 7 minutes
+Utilization:
+<img width="548" height="68" alt="image" src="https://github.com/user-attachments/assets/18945726-5851-4462-aabc-2eef83c4ef68" />
+
+# FP32
+For 100 images:
+Synthesis, Implementation, and Bitstream Generation: About 4 minutes
+Utilization:
+<img width="547" height="70" alt="image" src="https://github.com/user-attachments/assets/13d16ed8-853e-419d-a11b-9224f3e62ec5" />
+
+
