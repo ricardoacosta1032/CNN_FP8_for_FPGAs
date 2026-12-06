@@ -1,6 +1,8 @@
 # CNN FP8 for FPGAs
 FP8 (E4M3) CNN for the MNIST dataset on an Artix-7 FPGA. Trained using Brevitas quantization-aware training (QAT), exported model to VHDL, and built as a Vivado block design. Simulation matches the Python model with 98% accuracy, 78µs per image at 100MHz
 
+https://colab.research.google.com/drive/1J57ke_xsLWy_FiZFL2EXbnErryTOwzW1#scrollTo=l9V9OIZEvy2k
+
 # Part 1: Dependences
 Python 3.12.3
 Brevitas 0.13.4
@@ -33,23 +35,58 @@ fp32_data_pkg.vhd: FP32 weights, 100 test images, expected digits, labels
 Accuracy, Correct # of images, and weight bytes
 
 # FPGA design
-# Hardware
-Nexys A7 FPGA Board
+## Hardware
+- **Board:** Digilent Nexys A7-100T (AMD Artix-7, part xc7a100tcsg324-1)
+- **Tool:** AMD Vivado 2025.2
+- **Clock:** 100 MHz
+
+Available on the chip:
+
 | LUTs | Registers | Muxes | BRAM | DSPs | IOB |
 | ------ | ------- | ------ | --- | --- | --- |
 | 63,400 | 126,800 | 31,700 | 135 | 240 | 210 |
 
-# Results
-# FP8
-For 100 Images:
-Synthesis, Implementation, and Bitstream Generation: About 7 minutes
-Utilization:
-<img width="548" height="68" alt="image" src="https://github.com/user-attachments/assets/18945726-5851-4462-aabc-2eef83c4ef68" />
+## Block Design
+<img width="815" height="559" alt="image" src="https://github.com/user-attachments/assets/1d03446e-b341-44e1-b296-781675c7f276" />
 
-# FP32
-For 100 images:
-Synthesis, Implementation, and Bitstream Generation: About 4 minutes
-Utilization:
-<img width="547" height="70" alt="image" src="https://github.com/user-attachments/assets/13d16ed8-853e-419d-a11b-9224f3e62ec5" />
+## Code Design
+Block design can run both formats (FP32 and FP8). Model data comes from .vhd file generated from Colab.
+
+| Block | Source | Job |
+| --- | --- | --- |
+| `run_0` | `run.vhd` | Button, switches and LEDs; runs all images and counts correct answers |
+| `cnn_0` | `cnn.vhd` | conv1 → ReLU → max pool → conv2 → ReLU → max pool → fc → largest score |
+| `cnn_data_0` | `cnn_data_fp8.vhd` or `cnn_data_fp32.vhd` (from Colab) | Weights and the 100 test images, stored in ROM |
+| `floating_point_0` | AMD Floating-Point v7.1 (Multiply) | FP32 multiply |
+| `floating_point_1` | AMD Floating-Point v7.1 (Add) | FP32 add |
+
+**Arithmetic**
+- **FP8 (E4M3):** weights and activations are FP8 codes. Products are exact, the sum uses a 48-bit accumulator, and results are rounded back to FP8 with thresholds computed in Colab with ReLU activation function.
+- **FP32:** Uses multiply and add in the AMD Floating-Point IP.
+
+## Using the board
+| Control | Action |
+| --- | --- |
+| SW6–SW0 | Image number (0–99) |
+| SW7 down + BTNC | Run one image. LED3–LED0 = predicted digit |
+| SW7 up + BTNC | Run all 100 images. LED7 = done, LED6–LED0 = number correct |
+
+## Results (100 test images on chip, post implementation)
+#### FP8
+#### Synthesis, Implementation, and Bitstream Generation 
+About 3 minutes
+
+#### Utilization
+<img width="578" height="69" alt="Screenshot 2026-12-05 170537" src="https://github.com/user-attachments/assets/a5475a14-8da3-4d72-9932-0f5a431be372" />
+
+#### FP32
+#### Synthesis, Implementation, and Bitstream Generation 
+About 4 minutes
+
+#### Utilization
+<img width="577" height="70" alt="image" src="https://github.com/user-attachments/assets/67574f84-d7b4-44c2-a5ed-e1fdde7373bf" />
+
+# References
+
 
 
