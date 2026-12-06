@@ -53,14 +53,14 @@ Block design can run both formats (FP32 and FP8). Model data comes from .vhd fil
 
 | Block | Source | Job |
 | --- | --- | --- |
-| `run_0` | `run.vhd` | Button, switches and LEDs; runs all images and counts correct answers |
+| `run_0` | `run.vhd` | Button, switches and LEDs; runs all images and counts correct image classificication |
 | `cnn_0` | `cnn.vhd` | conv1 → ReLU → max pool → conv2 → ReLU → max pool → fc → largest score |
 | `cnn_data_0` | `cnn_data_fp8.vhd` or `cnn_data_fp32.vhd` (from Colab) | Weights and the 100 test images, stored in ROM |
-| `floating_point_0` | AMD Floating-Point v7.1 (Multiply) | FP32 multiply |
-| `floating_point_1` | AMD Floating-Point v7.1 (Add) | FP32 add |
+| `floating_point_0` | AMD Floating-Point (Multiply) | FP32 multiply |
+| `floating_point_1` | AMD Floating-Point (Add) | FP32 add |
 
 **Arithmetic**
-- **FP8 (E4M3):** weights and activations are FP8 codes. Products are exact, the sum uses a 48-bit accumulator, and results are rounded back to FP8 with thresholds computed in Colab with ReLU activation function.
+- **FP8 (E4M3):** Weights and activations are FP8 codes. Products are exact, the sum uses a 48-bit accumulator, and results are rounded back to FP8 with thresholds computed in Colab with ReLU activation function.
 - **FP32:** Uses multiply and add in the AMD Floating-Point IP.
 
 ## Using the board
@@ -87,14 +87,10 @@ About 4 minutes
 
 | After implementation | FP8 | FP32 | FP32 ÷ FP8 |
 | --- | --- | --- | --- |
-| Slice LUTs | 937 | 1,541 | 1.6× |
-| LUT as Memory | 152 | 651 | 4.3× |
-| Registers | 255 | 855 | 3.4× |
-| BRAM tiles | 25.5 | 73 | 2.9× |
+| LUTs | 937 | 1,541 | 1.6× |
+| Registers | 255 | 855 | 3.4x× |
+| BRAM | 25.5 | 73 | 2.9× |
 | DSPs | 3 | 6 | 2× |
-| WNS at 100 MHz | +0.445 ns | +0.223 ns | |
-| Build time | ~3 min | ~4 min | |
-| Latency per image | TBD | TBD | |
 
 | Accuracy | FP8 | FP32 |
 | --- | --- | --- |
