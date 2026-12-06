@@ -1,8 +1,6 @@
 # CNN FP8 for FPGAs
 FP8 (E4M3) and FP32 CNNs for the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported from Colab as a VHDL file and a Vivado block design can run either at 100MHz.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ricardoacosta1032/CNN_FP8_for_FPGAs/blob/main/FP_Models.ipynb)
-
 Notebook: [FP_Models.ipynb](FP_Models.ipynb)
 
 ## Part 1: Dependencies
