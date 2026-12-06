@@ -1,37 +1,36 @@
 # CNN FP8 for FPGAs
-FP8 (E4M3) CNN for the MNIST dataset on an Artix-7 FPGA. Trained using Brevitas quantization-aware training (QAT), exported model to VHDL, and built as a Vivado block design. Simulation matches the Python model with 98% accuracy, 78µs per image at 100MHz
+FP8 (E4M3) and FP32 CNNs for the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported from Colab as a VHDL file and a Vivado block design can run either at 100MHz.
 
-https://colab.research.google.com/drive/1J57ke_xsLWy_FiZFL2EXbnErryTOwzW1#scrollTo=l9V9OIZEvy2k
-
-# Part 1: Dependences
+## Part 1: Dependencies
 Python 3.12.3
 Brevitas 0.13.4
+Vivado 2025.2
 
-# Part 2: Libraries
+## Part 2: Libraries
 Numpy
-Matplot
+Matplotlib
 Torch
 Torchvision
 Brevitas
 
-# Part 3: Dataset
-MNIST: 60,000 training and 10,000 test images at 28x28 grayscale. Pixels are normalized to [-1, -1]
+## Part 3: Dataset
+MNIST: 60,000 training and 10,000 test images at 28x28 grayscale. Pixels are normalized to [-1, 1]
 
-# Part 4: Models
+## Part 4: Models
 Conv1 -> ReLU -> Max pool -> Conv2 -> ReLU -> Max pool -> fc
 FP8 model uses Brevitas OCP E4M3 quantizers on the inputs and weights of every layer. One float scale per tensor.
 
-# Part 5: Training
+## Part 5: Training
 5 epochs, Adam optimizer, and learning rate = 0.001.
 
-# Part 6: Verify
+## Part 6: Verify
 Check that inputs and weights are "FloatQuantTensor" and that each FP8 is 1 byte.
 
-# Part 7: FPGA export
-fp8_data_pkg.vhd: FP8 weights, 100 test images, requantize constants, expected digits, labels
-fp32_data_pkg.vhd: FP32 weights, 100 test images, expected digits, labels
+## Part 7: FPGA export
+cnn_data_fp8.vhd: FP8 weights, 100 test images, requantization, expected digits, labels
+cnn_datafp32.vhd: FP32 weights, 100 test images, expected digits, labels
 
-# Part 8: Comparison
+## Part 8: Comparison
 Accuracy, Correct # of images, and weight bytes
 
 # FPGA design
@@ -71,20 +70,38 @@ Block design can run both formats (FP32 and FP8). Model data comes from .vhd fil
 | SW7 down + BTNC | Run one image. LED3–LED0 = predicted digit |
 | SW7 up + BTNC | Run all 100 images. LED7 = done, LED6–LED0 = number correct |
 
-## Results (100 test images on chip, post implementation)
-#### FP8
-#### Synthesis, Implementation, and Bitstream Generation 
+# Results (100 test images on chip, post implementation)
+## FP8
+### Synthesis, Implementation, and Bitstream Generation 
 About 3 minutes
 
-#### Utilization
+### Utilization
 <img width="578" height="69" alt="Screenshot 2026-12-05 170537" src="https://github.com/user-attachments/assets/a5475a14-8da3-4d72-9932-0f5a431be372" />
 
-#### FP32
-#### Synthesis, Implementation, and Bitstream Generation 
+## FP32
+### Synthesis, Implementation, and Bitstream Generation 
 About 4 minutes
 
-#### Utilization
+### Utilization
 <img width="577" height="70" alt="image" src="https://github.com/user-attachments/assets/67574f84-d7b4-44c2-a5ed-e1fdde7373bf" />
+
+| After implementation | FP8 | FP32 | FP32 ÷ FP8 |
+| --- | --- | --- | --- |
+| Slice LUTs | 937 | 1,541 | 1.6× |
+| LUT as Memory | 152 | 651 | 4.3× |
+| Registers | 255 | 855 | 3.4× |
+| BRAM tiles | 25.5 | 73 | 2.9× |
+| DSPs | 3 | 6 | 2× |
+| WNS at 100 MHz | +0.445 ns | +0.223 ns | |
+| Build time | ~3 min | ~4 min | |
+| Latency per image | TBD | TBD | |
+
+| Accuracy | FP8 | FP32 |
+| --- | --- | --- |
+| Python, 10,000 test images | 97.42% | 97.47% |
+| Python, first 100 images | 98 / 100 | 99 / 100 |
+| FPGA board, 100 images | TBD | TBD |
+| Weight storage | 2,324 bytes | 9,296 bytes |
 
 # References
 
