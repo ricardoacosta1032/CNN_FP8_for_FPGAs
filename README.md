@@ -73,6 +73,12 @@ Block design can run both formats (FP32 and FP8). Model data comes from .vhd fil
 | SW7 down + BTNC | Run one image. LED3–LED0 = predicted digit |
 | SW7 up + BTNC | Run all 100 images. LED7 = done, LED6–LED0 = number correct |
 
+# Simulation
+<img width="1371" height="105" alt="image" src="https://github.com/user-attachments/assets/b2dd004e-50f9-4346-b3ff-97eed155de39" />
+
+If we zoom in on the LED values for each SW we get the correct answers, but from this image we could look at all the values that produced zeros and match them with what Colab produces.
+
+
 # Results (100 test images on chip, post implementation)
 ## FP8
 ### Synthesis, Implementation, and Bitstream Generation 
