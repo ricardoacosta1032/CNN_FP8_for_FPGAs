@@ -14,6 +14,7 @@ Matplotlib
 Torch
 Torchvision
 Brevitas
+Seaborn
 
 ## Part 3: Dataset
 MNIST: 60,000 training and 10,000 test images at 28x28 grayscale. Pixels are normalized to [-1, 1]
