@@ -94,7 +94,7 @@ About 4 minutes
 ### Utilization
 <img width="577" height="70" alt="image" src="https://github.com/user-attachments/assets/67574f84-d7b4-44c2-a5ed-e1fdde7373bf" />
 
-| After implementation | FP8 | FP32 | FP32 ÷ FP8 |
+| After implementation | FP8 | FP32 | Improvement |
 | --- | --- | --- | --- |
 | LUTs | 937 | 1,541 | 1.6× |
 | Registers | 255 | 855 | 3.4x× |
@@ -103,9 +103,9 @@ About 4 minutes
 
 | Accuracy | FP8 | FP32 |
 | --- | --- | --- |
-| Python, 10,000 test images | 97.42% | 97.47% |
-| Python, first 100 images | 98 / 100 | 99 / 100 |
-| FPGA board, 100 images | TBD | TBD |
+| Python, 10,000 images | 97.42% | 97.47% |
+| Python, 100 images | 98 / 100 | 99 / 100 |
+| FPGA, 100 images | 98 / 100 | 99 / 100 |
 | Weight storage | 2,324 bytes | 9,296 bytes |
 
 # References
