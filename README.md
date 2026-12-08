@@ -44,6 +44,7 @@ Check that inputs and weights are "FloatQuantTensor" and that each FP8 is 1 byte
 
 ## Part 7: FPGA export
 cnn_data_fp8.vhd: FP8 weights, 100 test images, requantization, expected digits, labels
+
 cnn_datafp32.vhd: FP32 weights, 100 test images, expected digits, labels
 
 ## Part 8: Comparison
