@@ -33,6 +33,12 @@ FP8 model uses Brevitas OCP E4M3 quantizers on the inputs and weights of every l
 ## Part 5: Training
 5 epochs, Adam optimizer, and learning rate = 0.001.
 
+<img width="523" height="296" alt="image" src="https://github.com/user-attachments/assets/1535c325-8eda-4309-b3a7-0767af7cb257" />
+
+<img width="524" height="291" alt="image" src="https://github.com/user-attachments/assets/78897142-b6db-4ace-8555-8e0efc777f13" />
+
+<img width="596" height="522" alt="image" src="https://github.com/user-attachments/assets/66a7b3dd-0098-48ee-b438-95c916765c6f" />
+
 ## Part 6: Verify
 Check that inputs and weights are "FloatQuantTensor" and that each FP8 is 1 byte.
 
