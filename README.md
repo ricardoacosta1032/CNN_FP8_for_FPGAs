@@ -24,7 +24,7 @@ Brevitas
 Seaborn
 
 ## Part 3: Dataset
-MNIST: 60,000 training and 10,000 test images at 28x28 grayscale. Pixels are normalized to [-1, 1]
+MNIST: 60,000 training and 10,000 test images at 28x28 grayscale.
 
 ## Part 4: Models
 Conv1 -> ReLU -> Max pool -> Conv2 -> ReLU -> Max pool -> fc
