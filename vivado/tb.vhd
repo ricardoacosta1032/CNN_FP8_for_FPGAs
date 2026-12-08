@@ -11,7 +11,7 @@ architecture sim of tb is
     signal clk, btn : std_logic := '0';
     signal sw, led  : std_logic_vector(7 downto 0) := (others => '0');
 
-    function image_time return time is         -- Time for one image (FP32 is an estimate)
+    function image_time return time is -- Time for one image (FP32 is an estimate)
     begin
         if FP32 then return 25 ms; else return 3500 us; end if;
     end function;
@@ -23,7 +23,7 @@ begin
         variable errors : natural := 0;
     begin
         wait for 500 ns;
-        for n in 0 to N_IMAGES - 1 loop                        -- Every image, one at a time
+        for n in 0 to N_IMAGES - 1 loop -- Every image, one at a time
             sw <= '0' & std_logic_vector(to_unsigned(n, 7));
             btn <= '1'; wait for 200 ns; btn <= '0';
             wait for image_time;
