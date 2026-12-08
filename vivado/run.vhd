@@ -27,8 +27,8 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            b_sync  <= b_sync(1 downto 0) & btn_start;     -- Button synchronizer
-            press   <= b_sync(1) and not b_sync(2);         -- One pulse per press
+            b_sync  <= b_sync(1 downto 0) & btn_start; -- Button synchronizer
+            press   <= b_sync(1) and not b_sync(2); -- One pulse per press
             start_r <= '0';
             case st is
                 when IDLE =>
@@ -44,7 +44,7 @@ begin
                 when GO =>
                     start_r <= '1';
                     st <= GAP;
-                when GAP =>                                 -- One clock for the core to clear done
+                when GAP => -- One clock for the core to finish
                     st <= WAIT_DONE;
                 when WAIT_DONE =>
                     if done = '1' then
