@@ -5,15 +5,22 @@ Notebook: [FP_Models.ipynb](FP_Models.ipynb)
 
 ## Part 1: Dependencies
 Python 3.12.3
+
 Brevitas 0.13.4
+
 Vivado 2025.2
 
 ## Part 2: Libraries
 Numpy
+
 Matplotlib
+
 Torch
+
 Torchvision
+
 Brevitas
+
 Seaborn
 
 ## Part 3: Dataset
