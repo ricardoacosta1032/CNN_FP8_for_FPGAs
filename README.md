@@ -123,6 +123,14 @@ About 4 minutes
 | Weight storage | 2,324 bytes | 9,296 bytes |
 
 # References
+https://xilinx.github.io/brevitas/v0.13.4/ - MiniFloat Quantization and ONNX Export
+https://github.com/InES-HPMM/synapse/tree/main - Convert_QONNX.py to convert QONNX model to a readable representation and QONNX_Network_gen.py to extract weights from QONNX model
+https://github.com/Xilinx/finn/tree/main - fold_quant_weights.py using QONNX to read weights, scales, and activations
+https://github.com/NVIDIA/Model-Optimizer/tree/66422a195996351edbe8a1fdbe63353338b241b2 - fp8_exporter.py to quantize weights to FP8 using uint interpretation
+https://github.com/DreamIP/haddoc2 - parseLayerParams.py functions to write VHDL code and parseNetParams.py main function to create file
+
+
+
 
 
 
