@@ -1,5 +1,5 @@
-# CNN FP8 for FPGAs
-FP8 (E4M3) and FP32 CNNs using the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported to ONNX format. From ONNX nodes: weights, activations, and scales were stored. From these variables, VHDL files were created.
+# Overview
+FP8 (E4M3) and FP32 CNNs using the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported to QONNX format. From QONNX nodes (For FP8: FloatQuant nodes): weights, activations, and scales were stored. From these variables, VHDL files were created.
 
 Notebook: [FP_Brevitas QONNX.ipynb](FP8 Brevitas QONNX.ipynb)
 
@@ -15,12 +15,9 @@ Vivado 2025.2
 ## Installation
 
 ## Pipeline
-MNIST: 60,000 training and 10,000 test images at 28x28 grayscale.
+Setup Device and Dataset -> Setup FP32 and FP8 Models -> Train FP32 and FP8 Models -> Export Models as QONNX ->
 
 ## Supports
-Conv1 -> ReLU -> Max pool -> Conv2 -> ReLU -> Max pool -> fc
-FP8 model uses Brevitas OCP E4M3 quantizers on the inputs and weights of every layer. One float scale per tensor.
-
 
 # FPGA design
 ## Hardware
