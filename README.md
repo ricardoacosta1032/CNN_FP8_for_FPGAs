@@ -1,54 +1,26 @@
 # CNN FP8 for FPGAs
-FP8 (E4M3) and FP32 CNNs for the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported from Colab as a VHDL file and a Vivado block design can run either at 100MHz.
+FP8 (E4M3) and FP32 CNNs using the MNIST dataset on an Artix-7 FPGA. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported to ONNX format. From ONNX nodes: weights, activations, and scales were stored. From these variables, VHDL files were created.
 
-Notebook: [FP_Models.ipynb](FP_Models.ipynb)
+Notebook: [FP_Brevitas QONNX.ipynb](FP8 Brevitas QONNX.ipynb)
 
-## Part 1: Dependencies
+## Dependencies
 Python 3.12.3
 
 Brevitas 0.13.4
 
+Onnx 1.23.2
+
 Vivado 2025.2
 
-## Part 2: Libraries
-Numpy
+## Installation
 
-Matplotlib
-
-Torch
-
-Torchvision
-
-Brevitas
-
-Seaborn
-
-## Part 3: Dataset
+## Pipeline
 MNIST: 60,000 training and 10,000 test images at 28x28 grayscale.
 
-## Part 4: Models
+## Supports
 Conv1 -> ReLU -> Max pool -> Conv2 -> ReLU -> Max pool -> fc
 FP8 model uses Brevitas OCP E4M3 quantizers on the inputs and weights of every layer. One float scale per tensor.
 
-## Part 5: Training
-5 epochs, Adam optimizer, and learning rate = 0.001.
-
-<img width="523" height="296" alt="image" src="https://github.com/user-attachments/assets/1535c325-8eda-4309-b3a7-0767af7cb257" />
-
-<img width="524" height="291" alt="image" src="https://github.com/user-attachments/assets/78897142-b6db-4ace-8555-8e0efc777f13" />
-
-<img width="596" height="522" alt="image" src="https://github.com/user-attachments/assets/66a7b3dd-0098-48ee-b438-95c916765c6f" />
-
-## Part 6: Verify
-Check that inputs and weights are "FloatQuantTensor" and that each FP8 is 1 byte.
-
-## Part 7: FPGA export
-cnn_data_fp8.vhd: FP8 weights, 100 test images, requantization, expected digits, labels
-
-cnn_datafp32.vhd: FP32 weights, 100 test images, expected digits, labels
-
-## Part 8: Comparison
-Accuracy, Correct # of images, and weight bytes
 
 # FPGA design
 ## Hardware
