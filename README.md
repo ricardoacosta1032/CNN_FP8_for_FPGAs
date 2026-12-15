@@ -16,86 +16,8 @@ Onnxoptimizer 0.4.2
 
 Netron 9.4.0
 
-Vivado 2025.2
-
-## Installation
-
 ## Pipeline
 Setup Device and Dataset -> Setup FP32 and FP8 Models -> Train FP32 and FP8 Models -> Export Models as QONNX -> QONNX to VHDL
-
-## Supports
-
-# FPGA design
-## Hardware
-- **Board:** Digilent Nexys A7-100T (AMD Artix-7, part xc7a100tcsg324-1)
-- **Tool:** AMD Vivado 2025.2
-- **Clock:** 100 MHz
-
-Available on the chip:
-
-| LUTs | Registers | Muxes | BRAM | DSPs | IOB |
-| ------ | ------- | ------ | --- | --- | --- |
-| 63,400 | 126,800 | 31,700 | 135 | 240 | 210 |
-
-## Block Design
-<img width="815" height="559" alt="image" src="https://github.com/user-attachments/assets/1d03446e-b341-44e1-b296-781675c7f276" />
-
-## Code Design
-Block design can run both formats (FP32 and FP8). Model data comes from .vhd file generated from Colab.
-
-| Block | Source | Job |
-| --- | --- | --- |
-| `run_0` | `run.vhd` | Button, switches and LEDs; runs all images and counts correct image classificication |
-| `cnn_0` | `cnn.vhd` | conv1 → ReLU → max pool → conv2 → ReLU → max pool → fc → largest score |
-| `cnn_data_0` | `cnn_data_fp8.vhd` or `cnn_data_fp32.vhd` (from Colab) | Weights and the 100 test images, stored in ROM |
-| `floating_point_0` | AMD Floating-Point (Multiply) | FP32 multiply |
-| `floating_point_1` | AMD Floating-Point (Add) | FP32 add |
-
-**Arithmetic**
-- **FP8 (E4M3):** Weights and activations are FP8 codes. Products are exact, the sum uses a 48-bit accumulator, and results are rounded back to FP8 with thresholds computed in Colab with ReLU activation function.
-- **FP32:** Uses multiply and add in the AMD Floating-Point IP.
-
-## Using the board
-| Control | Action |
-| --- | --- |
-| SW6–SW0 | Image number (0–99) |
-| SW7 down + BTNC | Run one image. LED3–LED0 = predicted digit |
-| SW7 up + BTNC | Run all 100 images. LED7 = done, LED6–LED0 = number correct |
-
-# Simulation
-<img width="1371" height="105" alt="image" src="https://github.com/user-attachments/assets/b2dd004e-50f9-4346-b3ff-97eed155de39" />
-
-If we zoom in on the LED values for each SW we get the correct answers, but from this image we could look at all the values that produced zeros and match them with what Colab produces.
-
-
-# Results (100 test images on chip, post implementation)
-## FP8
-### Synthesis, Implementation, and Bitstream Generation 
-About 3 minutes
-
-### Utilization
-<img width="578" height="69" alt="Screenshot 2026-12-05 170537" src="https://github.com/user-attachments/assets/a5475a14-8da3-4d72-9932-0f5a431be372" />
-
-## FP32
-### Synthesis, Implementation, and Bitstream Generation 
-About 4 minutes
-
-### Utilization
-<img width="577" height="70" alt="image" src="https://github.com/user-attachments/assets/67574f84-d7b4-44c2-a5ed-e1fdde7373bf" />
-
-| After implementation | FP8 | FP32 | Improvement |
-| --- | --- | --- | --- |
-| LUTs | 937 | 1,541 | 1.6× |
-| Registers | 255 | 855 | 3.4x× |
-| BRAM | 25.5 | 73 | 2.9× |
-| DSPs | 3 | 6 | 2× |
-
-| Accuracy | FP8 | FP32 |
-| --- | --- | --- |
-| Python, 10,000 images | 97.42% | 97.47% |
-| Python, 100 images | 98 / 100 | 99 / 100 |
-| FPGA, 100 images | 98 / 100 | 99 / 100 |
-| Weight storage | 2,324 bytes | 9,296 bytes |
 
 # References
 https://xilinx.github.io/brevitas/v0.13.4/ - MiniFloat Quantization and ONNX Export
