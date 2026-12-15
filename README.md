@@ -4,18 +4,24 @@ FP8 (E4M3) and FP32 CNNs using the MNIST dataset on an Artix-7 FPGA. The FP8 mod
 Notebook: [FP_Brevitas QONNX.ipynb](FP8 Brevitas QONNX.ipynb)
 
 ## Dependencies
-Python 3.12.3
+Python 3.13
 
 Brevitas 0.13.4
 
-Onnx 1.23.2
+Qonnx 1.0.0
+
+Onnxscript 0.7.2
+
+Onnxoptimizer 0.4.2
+
+Netron 9.4.0
 
 Vivado 2025.2
 
 ## Installation
 
 ## Pipeline
-Setup Device and Dataset -> Setup FP32 and FP8 Models -> Train FP32 and FP8 Models -> Export Models as QONNX ->
+Setup Device and Dataset -> Setup FP32 and FP8 Models -> Train FP32 and FP8 Models -> Export Models as QONNX -> QONNX to VHDL
 
 ## Supports
 
