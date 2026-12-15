@@ -3,8 +3,6 @@ Coding in Python, FP8 (E4M3) and FP32 CNNs using the MNIST dataset was turned in
 
 Notebook: [FP8_Brevitas_QONNX.ipynb](FP8_Brevitas_QONNX.ipynb)
 
-Notebook: [Open in Colab](https://colab.research.google.com/github/ricardoacosta1032/CNN_FP8_for_FPGAs/blob/main/FP8_Brevitas_QONNX.ipynb)
-
 ## Dependencies
 Python 3.13
 
