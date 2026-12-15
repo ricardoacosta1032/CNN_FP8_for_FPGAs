@@ -1,7 +1,9 @@
 # Overview
 Coding in Python, FP8 (E4M3) and FP32 CNNs using the MNIST dataset was turned into VHDL format. The FP8 model was trained using Brevitas quantization-aware training (QAT). Both models were exported to QONNX format. From QONNX nodes (For FP8: FloatQuant, for FP32: Conv and MatMul): weights, activations, and scales were stored and VHDL files containing the information was created.
 
-Notebook: [FP_Brevitas QONNX.ipynb](FP8 Brevitas QONNX.ipynb)
+Notebook: [FP8_Brevitas_QONNX.ipynb](FP8_Brevitas_QONNX.ipynb)
+
+Notebook: [Open in Colab](https://colab.research.google.com/github/ricardoacosta1032/CNN_FP8_for_FPGAs/blob/main/FP8_Brevitas_QONNX.ipynb)
 
 ## Dependencies
 Python 3.13
