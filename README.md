@@ -52,11 +52,6 @@ FP8: Every layer has an FP8 weight and input quantizer from Brevitas (FpOCPWeigh
 Using brevitas "QONNX_export tutorial" and ONNX creation techniques the full models were stored and below we can see how they are mapped using netron.
 
 ## QONNX Format
-### FP32
-<img width="218" height="1136" alt="fp32cnn_model onnx" src="https://github.com/user-attachments/assets/342cfd72-553f-4827-9372-748acf2e56c5" />
-
-### FP8
-<img width="604" height="2448" alt="fp8cnn_model onnx" src="https://github.com/user-attachments/assets/ef3bd200-d7d4-4d89-9f04-7555b7e92aad" />
 
 # References
 https://xilinx.github.io/brevitas/v0.13.4/ - MiniFloat Quantization and ONNX Export
