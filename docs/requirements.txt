@@ -1,1 +1,11 @@
-# Requirements
+Brevitas==0.13.4
+
+QONNX==1.0.0
+
+ONNX==1.23.2
+
+Onnxscript==0.7.2
+
+Onnxoptimizer==0.4.2
+
+Netron==9.4.0
