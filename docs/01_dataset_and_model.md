@@ -1,15 +1,16 @@
 # Dataset and Model 
 ## Dataset 
 ### MNIST 
-- 60,000 training and 10,000 images of handwritten digits (0-9)
+- 60,000 training and 10,000 test images of handwritten digits (0-9)
 - 28x28 grayscale images
 - Pixels are normalized to -1...1
 - Batches:
-  - Training: 64 images per batch (60,000/64)
-  - Test: 1,000 images per batch (10,000/1,000)
+  - Training: 64 images per batch (60,000 / 64 = 938)
+  - Test: 1,000 images per batch (10,000 / 1,000 = 10)
 
 ## Model
-Both (FP32 and FP8) models have the same layers and no bias. The FP8 model replaces Conv2D and Linear with Brevitas QuantConv2D and QuantLinear (section 02).
+Both models (FP32 and FP8) have the same layers and no bias. The FP8 model replaces Conv2D and Linear with Brevitas QuantConv2D and QuantLinear (see [02 Brevitas](02_brevitas.md)).
+
 | Layer | Operation | Weight shape (out, in, kH, kW) | Weights | Output shape |
 | --- | --- | --- | --- | --- |
 | Input | — | — | — | 1×28×28 |
@@ -29,6 +30,7 @@ The predicted digit comes from the largest index of the 10 outputs.
 - Loss: CrossEntropyLoss
 - Optimizer: Adam
 - Learning rate: 0.001
+- Batch size: 64
 - Epochs: 5
 
 ## References
