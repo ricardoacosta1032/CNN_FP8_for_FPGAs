@@ -1,10 +1,11 @@
 # QONNX
 ## ONNX vs QONNX
 - ONNX is a file format for neural networks. It is a graph of nodes (Conv, ReLU, MatMul) connected by tensors. 
-- QONNX is ONNX plus extra operators used for quantization (IntQuant, FloatQuant) 
-- This project uses the FloatQuant node allowing to map FP8 E4M3 (images/ )
+- QONNX is ONNX plus extra operators used for quantization (IntQuant, FloatQuant, etc) 
+- This project uses the FloatQuant node allowing to map FP8 E4M3
 
 ## FloatQuant node
+
 | Input | Meaning | Value in this project |
 | --- | --- | --- |
 | 0 `X` | Tensor to quantize (weights or a layer input) | — |
@@ -15,6 +16,11 @@
 | 5 `max_val` | Largest value | 448 |
 
 ## Graphs
+
+| FP32 | FP8 |
+| --- | --- |
+| <img src="../images/FP32/fp32cnn_model.onnx.png" width="200"/> | <img src="../images/FP8/fp8cnn_model.onnx.png" width="300"/> |
+
 ### FP32
 Conv -> ReLU -> MaxPool -> Conv -> ReLU -> MaxPool -> Reshape -> MatMul
 - ONNX (No FloatQuant nodes)
