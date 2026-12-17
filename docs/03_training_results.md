@@ -22,7 +22,7 @@ Both models are trained the same way, but FP8 uses a quantizer.
 | --- | --- |
 | ![FP32 loss](../images/FP32/FP32_Cross_Entropy_Loss.png) | ![FP8 loss](../images/FP8/FP8_Cross_Entropy_Loss.png) |
 
-- Cross entropy loss: Measures how positive the model is in the correct digit.
+- Cross entropy loss: Measures how certain the model is in the correct digit.
 
 ## Accuracy Curves
 
@@ -38,7 +38,7 @@ Both models are trained the same way, but FP8 uses a quantizer.
 | --- | --- |
 | ![FP32 confusion matrix](../images/FP32/FP32_Confusion_Matrix.png) | ![FP8 confusion matrix](../images/FP8/FP8_Confusion_Matrix.png) |
 
-- Rows are true digits and columns are predicted digits. Diagonal counts correct answers, so every other cell is incorrect
+- Rows are true digits and columns are predicted digits. Diagonal counts correct answers, so every other cell is incorrect.
 
 ## References
 - [Pytorch, CrossEntropyLoss](https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html)
