@@ -1,5 +1,5 @@
 # FP32 vs FP8 CNN for FPGA (MNIST)
-Train FP32 and FP8 (E4M3) CNNs, export both to QONNX, and from these nodes turn weights, test images and scale factors into VHDL format for FPGA development. The FP8 model was trained using Brevitas quantization-aware training (QAT). Goal of this project is to compare FP32 and FP8 accuracy in hardware.
+Train FP32 and FP8 (E4M3) CNNs, export both to QONNX, and from these nodes turn weights, test images and scale factors into VHDL format for FPGA development. The FP8 model was trained using Brevitas quantization-aware training (QAT). The goal of this project is to compare FP32 and FP8 accuracy in hardware.
 
 This repository is also a step-by-step guide: each part of the pipeline has its own chapter in [`docs/`](docs).
 
@@ -23,10 +23,10 @@ flowchart LR
   E --> F[VHDL code]
 ```
 
-# How to run
+## How to run
 1. Open notebook in Google Colab
 2. Restart runtime and run all
-3. Final cells downloads .onnx models and VHDL packages
+3. Final cells download .onnx models and VHDL packages
 
 ## Status
 - [x] FP32 and FP8 models trained (Brevitas QAT)
@@ -38,7 +38,7 @@ flowchart LR
 
 ## References
 
-Code comes from the sources below. Google Colab code and each notebook references back to these.
+Each notebook cell and chapter in docs/ mention the source it comes from.
 
 - [IEEE 754-2019, IEEE Standard for Floating-Point Arithmetic](https://standards.ieee.org/ieee/754/6210/)
 - [Open Compute Project, OCP 8-bit Floating Point Specification (OFP8)](https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/)
