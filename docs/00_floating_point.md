@@ -26,7 +26,7 @@ The formulas above are for normal numbers. When e = 0 the number is treated as s
 $$(-1)^s \cdot \frac{m}{2^{M}} \cdot 2^{1-\text{bias}}$$
 
 ## Scale
-For FP8 and FP4 (small range) each tensor needs to be divided by a scale (FP32) before rounding to bring the value into the range:
+For FP8 and FP4 (small range) each tensor needs to be divided by a scale before rounding to bring the value into the range:
 
 Real value = FP8/FP4 value x scale
 
