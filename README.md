@@ -1,27 +1,27 @@
 # FP32 vs FP8 CNN for FPGA (MNIST)
-Train FP32 and FP8 (E4M3) CNNs, export both to QONNX, and from these nodes turn weights, test images and scale factors into VHDL format for FPGA development. The FP8 model was trained using Brevitas quantization-aware training (QAT). The goal of this project is to compare FP32 and FP8 accuracy in hardware.
+This project trains FP8 (E4M3) and FP32 CNNs and exports both models as QONNX/ONNX format. From nodes produced it turns weights, test images and scale factors into VHDL format for FPGA development. The FP8 model was trained using Brevitas quantization-aware training (QAT). The goal of this project is to compare FP8 and FP32 accuracy for further development on hardware.
 
-This repository is also a step-by-step guide: each part of the pipeline has its own chapter in [`docs/`](docs).
+This repository is also an educational where each part of the pipeline has its own chapter in [`docs/`](docs).
 
 Notebook: [FP8_Brevitas_QONNX.ipynb](FP8_Brevitas_QONNX.ipynb)
-
-## Results
-| | FP32 | FP8 (E4M3) |
-| --- | --- | --- |
-| Test accuracy (10,000 images) | 97.47% | 97.45% |
-| First 100 test images (in VHDL) | 99 / 100 | 97 / 100 |
-| Weight storage (2,324 weights) | 9,296 bytes | 2,324 bytes (4× smaller) |
-| Image storage (100 images) | 313,600 bytes | 78,400 bytes (4× smaller) |
 
 ## Pipeline
 ```mermaid
 flowchart LR
-  A[MNIST] --> B[Train FP32 + FP8<br/>Brevitas QAT]
-  B --> C[Export QONNX<br/>.onnx files]
-  C --> D[Read weights, scales,<br/>images from graph]
+  A[MNIST<br/>dataset] --> B[Train FP32 + FP8<br/>Brevitas QAT]
+  B --> C[Export as QONNX<br/>.onnx files]
+  C --> D[Read weights, scales,<br/>images from graph nodes]
   D --> E[FP8 / FP32<br/>bit patterns]
   E --> F[VHDL code]
 ```
+
+## Results
+| | FP32 | FP8 |
+| --- | --- | --- |
+| Test accuracy (10,000 images) | 97.47% | 97.45% |
+| First 100 test images | 99 / 100 | 97 / 100 |
+| Weight storage (2,324 weights) | 9,296 bytes | 2,324 bytes (4× smaller) |
+| Image storage (100 images) | 313,600 bytes | 78,400 bytes (4× smaller) |
 
 ## How to run
 1. Open notebook in Google Colab
@@ -29,7 +29,7 @@ flowchart LR
 3. Final cells download .onnx models and VHDL packages
 
 ## Status
-- [x] FP32 and FP8 models trained (Brevitas QAT)
+- [x] FP32 and FP8 models trained
 - [x] QONNX export
 - [x] VHDL data packages (weights, images, scales, expected digits)
 - [ ] FPGA design
@@ -38,7 +38,7 @@ flowchart LR
 
 ## References
 
-Each notebook cell and chapter in docs/ mention the source it comes from.
+Each notebook cell and chapter in [`docs/`](docs) mention the source it comes from.
 
 - [IEEE 754-2019, IEEE Standard for Floating-Point Arithmetic](https://standards.ieee.org/ieee/754/6210/)
 - [Open Compute Project, OCP 8-bit Floating Point Specification (OFP8)](https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/)
