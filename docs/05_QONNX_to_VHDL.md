@@ -22,7 +22,7 @@ flowchart LR
 6. fp8_codes and fp32_codes: Reads bits as unsigned integers for VHDL conversion
 7. Writing VHDL: Each unsigned integer is turned into a bit string
 
-### Package contents
+### VHDL Package Contents
 | Constant | FP8 file | FP32 file | Index |
 | --- | --- | --- | --- |
 | `N_BITS` | 8 | 32 | — |
