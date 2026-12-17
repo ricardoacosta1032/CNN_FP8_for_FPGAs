@@ -27,3 +27,33 @@ flowchart LR
 1. Open notebook in Google Colab
 2. Restart runtime and run all
 3. Final cells downloads .onnx models and VHDL packages
+
+## Status
+- [x] FP32 and FP8 models trained (Brevitas QAT)
+- [x] QONNX export
+- [x] VHDL data packages (weights, images, scales, expected digits)
+- [ ] FPGA design
+- [ ] Simulation against `EXPECTED`
+- [ ] Synthesis results: LUTs, registers, BRAM, DSPs (FP8 vs FP32)
+
+## References
+
+Code comes from the sources below. Google Colab code and each notebook references back to these.
+
+- [IEEE 754-2019, IEEE Standard for Floating-Point Arithmetic](https://standards.ieee.org/ieee/754/6210/)
+- [Open Compute Project, OCP 8-bit Floating Point Specification (OFP8)](https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/)
+- [Open Compute Project, OCP Microscaling Formats (MX) Specification](https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/)
+- [PyTorch, Datasets & DataLoaders](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html)
+- [PyTorch, Conv2d](https://docs.pytorch.org/docs/main/generated/torch.nn.Conv2d.html)
+- [PyTorch, CrossEntropyLoss](https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html)
+- [Scikit-learn, confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html)
+- [Brevitas](https://github.com/Xilinx/brevitas)
+- [Brevitas, QONNX export](https://github.com/Xilinx/brevitas/blob/master/notebooks/ONNX_export_tutorial.ipynb)
+- [QONNX](https://github.com/fastmachinelearning/qonnx)
+- [Netron](https://github.com/lutzroeder/netron)
+- [Synapse, convert_qonnx](https://github.com/InES-HPMM/synapse/blob/main/convert_qonnx.py)
+- [Synapse, QONNX_Network_gen](https://github.com/InES-HPMM/synapse/blob/main/QONNX_Network_gen.py)
+- [FINN, fold_quant_weights](https://github.com/Xilinx/finn/blob/main/src/finn/transformation/qonnx/fold_quant_weights.py)
+- [NVIDIA, fp8_exporter](https://github.com/NVIDIA/Model-Optimizer/blob/66422a195996351edbe8a1fdbe63353338b241b2/modelopt/onnx/export/fp8_exporter.py)
+- [HADDOC2, parseLayerParams](https://github.com/DreamIP/haddoc2/blob/master/lib/python/parseLayerParams.py)
+- [HADDOC2, parseNetParams](https://github.com/DreamIP/haddoc2/blob/master/lib/python/parseNetParams.py)
