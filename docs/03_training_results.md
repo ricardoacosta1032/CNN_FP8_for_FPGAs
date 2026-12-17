@@ -41,5 +41,5 @@ Both models are trained the same way, but FP8 uses a quantizer.
 - Rows are true digits and columns are predicted digits. Diagonal counts correct answers, so every other cell is incorrect
 
 ## References
-- [Pytorch, CrossEntropyLoss] (https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html)
-- [Scikit-learn, confusion_matrix] (https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html)
+- [Pytorch, CrossEntropyLoss](https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html)
+- [Scikit-learn, confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html)
