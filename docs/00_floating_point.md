@@ -33,7 +33,7 @@ Real value = FP8/FP4 value x scale
 Each tensor has one FP32 scale. 
 
 ## References
-- [IEEE 754-2019, *IEEE Standard for Floating-Point Arithmetic*] (https://standards.ieee.org/ieee/754/6210/)
-- [Open Compute Project, *OCP 8-bit Floating Point Specification (OFP8)*] (Rev. 1.0, 2023 https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/)
-- [Open Compute Project, *OCP Microscaling Formats (MX) Specification*] (v1.0, 2023 https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/)
+- [IEEE 754-2019, *IEEE Standard for Floating-Point Arithmetic*](https://standards.ieee.org/ieee/754/6210/)
+- [Open Compute Project, *OCP 8-bit Floating Point Specification (OFP8)*](Rev. 1.0, 2023 https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/)
+- [Open Compute Project, *OCP Microscaling Formats (MX) Specification*](v1.0, 2023 https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/)
 
