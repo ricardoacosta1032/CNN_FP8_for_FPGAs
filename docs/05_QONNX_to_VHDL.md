@@ -1,6 +1,7 @@
 # QONNX -> VHDL
-Input: Both exported QONNX files (fp8cnn_model.onnx" and fp32cnn_model.onnx) and N_IMAGES # of test images.
-Output: 2 VHDL packages (cnn_matrix_fp8_pkg.vhd and cnn_matrix_fp32_pkg.vhd which holds weights, images, scales, expected numbers and labels.
+Input: Both exported QONNX files (fp8cnn_model.onnx" and fp32cnn_model.onnx) and N_IMAGES dictating the number of test images used.
+
+Output: 2 VHDL packages (cnn_matrix_fp8_pkg.vhd and cnn_matrix_fp32_pkg.vhd storing weights, images, scales, expected numbers and labels.
 
 ```mermaid
 flowchart LR
@@ -14,26 +15,26 @@ flowchart LR
   F --> G[HADDOC2 writer<br/>.vhd packages]
 ```
 
-1. Load graph: ModelWrapper allows to use functions to use ONNX graph (get_initializer, make_empty_exec_context, etc)
-2. FP8 weights and scales: Node by node it strictly visits FloatQuant storing weights (constants), activations, and scales
+1. Load graph: ModelWrapper allows us to use functions for QONNX/ONNX graphs (get_initializer, make_empty_exec_context, etc).
+2. FP8 weights and scales: Node by node it strictly visits FloatQuant storing weights (constants), activations, and scales.
 3. FP32 weights: Reads weight of each Conv and MatMul node.
-4. Test images and test labels: N_IMAGES gives the # of images of the test set, labels, and each predicted digit
-5. FP8 images: Using N_IMAGES, finds FloatQuant nodes where the input is 0 (image) for each image.
-6. fp8_codes and fp32_codes: Reads bits as unsigned integers for VHDL conversion
-7. Writing VHDL: Each unsigned integer is turned into a bit string
+4. Test images and test labels: N_IMAGES gives the # of images used for the test set, labels, and each predicted digit.
+5. FP8 images: Using N_IMAGES, finding FloatQuant nodes where the input is 0 for each image.
+6. fp8_codes and fp32_codes: Reads bits as unsigned integers for VHDL conversion.
+7. Writing VHDL: Each unsigned integer is turned into a bit string.
 
 ### VHDL Package Contents
-| Constant | FP8 file | FP32 file | Index |
-| --- | --- | --- | --- |
-| `N_BITS` | 8 | 32 | — |
-| `N_IMAGES` | 100 | 100 | — |
-| `W1` | 36 × 8 bits | 36 × 32 bits | out·9 + row·3 + col |
-| `W2` | 288 × 8 bits | 288 × 32 bits | out·36 + in·9 + row·3 + col |
-| `WF` | 2,000 × 8 bits | 2,000 × 32 bits | digit·200 + ch·25 + row·5 + col |
-| `IMAGES` | 78,400 × 8 bits | 78,400 × 32 bits | image·784 + row·28 + col |
-| `M` | 2 × FP32 | — | 1 = conv1→conv2, 2 = conv2→fc |
-| `EXPECTED` | FP8 model's digits | FP32 model's digits | image |
-| `LABELS` | true digits | true digits | image |
+| Constant | FP8 file | FP32 file |
+| --- | --- | --- |
+| `N_BITS` | 8 | 32 |
+| `N_IMAGES` | 100 | 100 |
+| `W1` | 36 × 8 bits | 36 × 32 bits |
+| `W2` | 288 × 8 bits | 288 × 32 bits |
+| `WF` | 2,000 × 8 bits | 2,000 × 32 bits |
+| `IMAGES` | 78,400 × 8 bits | 78,400 × 32 bits |
+| `M` | 2 × FP32 | — |
+| `EXPECTED` | FP8 model's digits | FP32 model's digits |
+| `LABELS` | true digits | true digits |
 
 ## References
 Synapse, convert_qonnx (https://github.com/InES-HPMM/synapse/blob/main/convert_qonnx.py)
